@@ -1,0 +1,163 @@
+# Client Data Template
+# Fill this file with your client's information for use in skills
+
+client_info:
+  # Basic Information
+  legal_name: "[FULL LEGAL NAME OF CLIENT]"
+  short_code: "[SHORT CODE - e.g., ACME, CORP, CLI]"
+  contact_email: "[primary.contact@client.com]"
+  website: "[https://client.com]"  # optional
+
+fiscal_data:
+  # Tax/Fiscal Information (adapt to your country)
+  vat_id: "[VAT NUMBER - e.g., IT12345678901]"
+  tax_id: "[TAX ID if different from VAT]"
+  sdi_code: "[ELECTRONIC INVOICE CODE - Italy specific]"  # optional
+  fiscal_address: "[Full fiscal address]"  # optional
+
+contact_persons:
+  # Key contacts (add/remove as needed)
+  accounting:
+    name: "[Name Surname]"
+    email: "[accounting@client.com]"
+    phone: "[+XX XXX XXX XXXX]"  # optional
+
+  technical:
+    name: "[Name Surname]"
+    email: "[technical@client.com]"
+    phone: "[+XX XXX XXX XXXX]"  # optional
+
+templates:
+  # Standard templates used in communications
+
+  invoice_description: |
+    [Standard invoice description]
+    Reference: {REFERENCE_NUMBER}
+    Services: {SERVICES_DESCRIPTION}
+    Period: {PERIOD}
+    Bank: {BANK_INFO}
+
+  email_subject_invoice: "[Subject template with {PLACEHOLDERS}]"
+
+  email_body_invoice: |
+    Dear [CLIENT] Team,
+
+    [Standard email text for invoice submission]
+
+    {CUSTOM_FIELDS}
+
+    Best regards,
+    [Your Name]
+
+  report_template: |
+    [If you generate reports for this client]
+    [Standard report structure]
+
+calculation_rules:
+  # Business rules for calculations
+
+  rule_1_calculate_days:
+    name: "Calculate Days Worked"
+    description: "Convert amount to worked days"
+    formula: "Days = Total Amount ÷ Daily Rate"
+    daily_rate: 250  # €, $, or your currency
+    rounding: "DOWN"  # UP, DOWN, NEAREST
+    example:
+      input: "1,234.56 ÷ 250"
+      output: "4 days (4.938 rounded down)"
+
+  rule_2_fees:
+    name: "Mandatory Fees"
+    description: "Additional fees before tax"
+    contribution_percent: 4  # 4%
+    stamp_duty: 2.00  # Fixed amount
+    example:
+      base: 1000.00
+      contribution: 40.00  # 4% of 1000
+      stamp: 2.00
+      total_fees: 42.00
+
+  rule_3_tax:
+    name: "Tax Calculation"
+    description: "Apply tax to subtotal"
+    tax_rate: 0.22  # 22% VAT or equivalent
+    applies_to: "subtotal_with_fees"  # or "subtotal_only"
+    example:
+      base: 1042.00  # including fees
+      tax: 229.24  # 22% of 1042
+      grand_total: 1271.24
+
+document_formats:
+  # Expected document formats from client
+
+  purchase_order:
+    format: "PDF"
+    fields:
+      - name: "Order Number"
+        location: "Top-right corner"
+        format: "[PREFIX-XXXXX]"
+        example: "ACME-12345"
+
+      - name: "Total Amount"
+        location: "Summary table, last row"
+        format: "Currency with 2 decimals"
+        example: "€1,234.56"
+
+      - name: "Order Date"
+        location: "Below order number"
+        format: "YYYY-MM-DD or DD/MM/YYYY"
+        example: "2026-02-26"
+
+      - name: "Period"
+        location: "Description field"
+        format: "Month Year"
+        example: "February 2026"
+
+  report:
+    format: "Excel or CSV"
+    # Add fields as needed
+
+preferences:
+  # Client-specific preferences
+
+  communication:
+    preferred_language: "English"  # or Italian, Spanish, etc.
+    formality_level: "formal"  # formal, semi-formal, informal
+    response_time: "24 hours"  # expected response time
+
+  invoicing:
+    payment_terms: "30 days"  # payment terms
+    currency: "EUR"  # EUR, USD, GBP, etc.
+    invoice_frequency: "monthly"  # monthly, weekly, per-project
+
+  reporting:
+    report_frequency: "weekly"  # if applicable
+    report_format: "PDF"  # PDF, Excel, etc.
+
+notes:
+  # Additional notes about this client
+
+  general: |
+    [Any general notes about working with this client]
+
+  special_requirements: |
+    [Any special requirements or procedures]
+
+  history: |
+    [Brief history of relationship]
+    - Contract start: [DATE]
+    - Contract end: [DATE or "ongoing"]
+
+# Version tracking
+metadata:
+  template_version: "1.0.0"
+  created: "YYYY-MM-DD"
+  last_updated: "YYYY-MM-DD"
+  updated_by: "[Your Name]"
+
+# Usage Instructions:
+# 1. Copy this file to: project-setup/client-data/[CLIENT_CODE].yaml
+# 2. Replace all [PLACEHOLDERS] with actual values
+# 3. Remove optional fields not needed
+# 4. Add custom fields as needed for your use case
+# 5. Reference this data in your skill files (section 4: Client Data)
